@@ -1,10 +1,10 @@
-  document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
     const musica = document.getElementById('musicaFondo');
     const btnAudioCentral = document.getElementById('btn-audio-central');
     const btnAudioFlotante = document.getElementById('btn-audio-flotante');
 
     let usuarioPausoManualmente = false;
-    let invitacionAbierta= false;
+    let invitacionAbierta = false;
 
     const controlAudio = {
         actualizarIconos(estaSonando) {
@@ -118,12 +118,12 @@
                     }
                 });
                 musica.addEventListener('play', () => {
-                if (!invitacionAbierta){
-                    musica.pause();
-                    musica.currentTime=0;
-                    return;
-                }
-                    this.actualizarIconos(True);
+                    if (!invitacionAbierta) {
+                        musica.pause();
+                        musica.currentTime = 0;
+                        return;
+                    }
+                    this.actualizarIconos(true);
                     this.limpiarListenersDesbloqueo();
                 });
                 musica.addEventListener('pause', () => {
@@ -227,7 +227,7 @@
 
             this.btnAbrir.disabled = true;
             usuarioPausoManualmente = false;
-            invitacionAbierta= true;
+            invitacionAbierta = true;
             controlAudio.forzarReproduccion(true);
 
             this.btnAbrir.classList.add('presionado');
@@ -289,10 +289,9 @@
 });
 
 function iniciarCuentaRegresiva() {
-    const fechaEvento = new Date(2026, 11, 12, 17, 0, 0).getTime();
+    const fechaEvento = new Date(2026, 11, 16, 15, 0, 0).getTime();
 
     function actualizarContador() {
-
         const ahora = new Date().getTime();
         const diferencia = fechaEvento - ahora;
 
@@ -320,6 +319,7 @@ function iniciarCuentaRegresiva() {
 }
 
 iniciarCuentaRegresiva();
+
 document.addEventListener('DOMContentLoaded', () => {
     const botones = document.querySelectorAll('.btn-whatsapp[data-telefono]');
     const inputNombre = document.getElementById('nombre-invitado');
@@ -337,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const mensaje = `Hola Abad y Angeles, Soy *${nombre}*. Muchas gracias por la invitacion, con mucha alegria confirmo mi asistencia a su boda este 12 de diciembre.\nAsistiremos ${personas}. Nos vemos ahi!`;
+            const mensaje = `Hola, soy *${nombre}*. Muchas gracias por la invitación a tu graduación. Con mucha alegría confirmo mi asistencia este miércoles 16 de diciembre.\nAsistiremos: ${personas}. ¡Nos vemos ahí!`;
 
             const url = `https://wa.me/${btn.dataset.telefono}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
